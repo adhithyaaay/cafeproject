@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brûlée — Artisan Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --espresso: #2b1a10;
+      --caramel: #c07d3e;
+      --latte: #d4a97a;
+      --warm-white: #faf6f1;
+      --muted: #7a6655;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(245,239,230,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,125,62,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; letter-spacing: 0.04em;
+      color: var(--espresso);
+    }
+    .nav-logo span { color: var(--caramel); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--caramel); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem); line-height: 1.08;
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em { color: var(--caramel); }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.7; color: var(--muted);
+      max-width: 380px; margin-bottom: 2.8rem;
+    }
+    .btn-row { display: flex; gap: 1rem; }
+    .btn {
+      padding: 0.9rem 2rem; font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; border: none; cursor: pointer;
+      transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary { background: var(--espresso); color: var(--cream); }
+    .btn-primary:hover { background: var(--caramel); }
+    .btn-outline {
+      background: transparent; color: var(--espresso);
+      border: 1.5px solid var(--espresso);
+    }
+    .btn-outline:hover { background: var(--espresso); color: var(--cream); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      animation: fadeIn 1.2s ease both 0.3s;
+    }
+    .hero-img-wrap {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(135deg, #c07d3e22 0%, transparent 60%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80') center/cover no-repeat;
+    }
+    .hero-badge {
+      position: absolute; bottom: 3rem; left: -2rem;
+      background: var(--warm-white); padding: 1.2rem 1.8rem;
+      box-shadow: 0 8px 40px rgba(43,26,16,0.15);
+      border-left: 4px solid var(--caramel);
+      animation: slideIn 1s ease both 0.6s;
+    }
+    .hero-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--caramel); }
+    .hero-badge .small { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--espresso); color: var(--latte);
+      padding: 1rem 4rem; display: flex; gap: 4rem; align-items: center;
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      overflow: hidden;
+    }
+    .strip span { white-space: nowrap; }
+    .strip-dot { color: var(--caramel); font-size: 1.2rem; flex-shrink: 0; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; min-height: 70vh;
+    }
+    .about-img {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80') center/cover no-repeat;
+      min-height: 420px;
+    }
+    .about-text {
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 1.2rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.8; font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .about-stats {
+      display: flex; gap: 3rem; margin-top: 2rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-size: 2.4rem;
+      color: var(--caramel); display: block; line-height: 1;
+    }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+    /* ── MENU ── */
+    .menu-section { padding: 7rem 6rem; background: var(--warm-white); }
+    .menu-header { text-align: center; margin-bottom: 4rem; }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .menu-card {
+      background: var(--cream); overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(43,26,16,0.12); }
+    .menu-card-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      display: block;
+    }
+    .menu-card-body { padding: 1.5rem; }
+    .menu-card-tag {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 0.5rem;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .menu-card-price {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      color: var(--caramel);
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background: var(--espresso); color: var(--cream);
+      padding: 7rem 10rem; text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Playfair Display', serif; font-size: 6rem;
+      color: var(--caramel); line-height: 0.5; margin-bottom: 1.5rem;
+      display: block;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.5;
+      max-width: 700px; margin: 0 auto 2rem;
+    }
+    .quote-author { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--latte); }
+
+    /* ── HOURS ── */
+    .hours-section { padding: 7rem 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .hours-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 2rem; }
+    .hours-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(43,26,16,0.1); font-size: 0.9rem; }
+    .hours-row .day { color: var(--muted); letter-spacing: 0.05em; }
+    .hours-row .time { color: var(--espresso); font-weight: 500; }
+    .map-placeholder {
+      background: linear-gradient(135deg, var(--latte) 0%, var(--caramel) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: white; font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; gap: 0.5rem; min-height: 300px;
+    }
+    .map-placeholder .icon { font-size: 2.5rem; }
+    .map-addr { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.8); font-style: normal; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso); color: var(--latte);
+      padding: 3rem 6rem; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; letter-spacing: 0.08em;
+    }
+    footer .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); }
+    footer .logo span { color: var(--caramel); font-style: italic; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--latte); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--caramel); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 40vh; }
+      .hero-left { padding: 4rem 2rem; }
+      .about { grid-template-columns: 1fr; }
+      .about-text { padding: 3rem 2rem; }
+      .menu-section { padding: 4rem 2rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .quote-section { padding: 4rem 2rem; }
+      .hours-section { grid-template-columns: 1fr; padding: 4rem 2rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Brû<span>lée</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Visit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Artisan Café · Est. 2018</p>
+      <h1 class="hero-title">
+        Where every cup<br>tells a <em>story</em>.
+      </h1>
+      <p class="hero-sub">
+        Handcrafted coffee, seasonal pastries, and a slow-down moment
+        you deserve — brewed with intention in every pour.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+        <button class="btn btn-outline" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'})">Find Us</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap"></div>
+      <div class="hero-badge">
+        <span class="big">4.9★</span>
+        <span class="small">200+ reviews</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <span>Single-origin beans</span>
+    <span class="strip-dot">◆</span>
+    <span>House-baked daily</span>
+    <span class="strip-dot">◆</span>
+    <span>Oat · Almond · Soy milk</span>
+    <span class="strip-dot">◆</span>
+    <span>Free Wi-Fi</span>
+    <span class="strip-dot">◆</span>
+    <span>Dog-friendly terrace</span>
+    <span class="strip-dot">◆</span>
+    <span>Open 7 days a week</span>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="about-img"></div>
+    <div class="about-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Crafted slow.<br>Served with soul.</h2>
+      <p>Brûlée was born from a simple belief: a great cup of coffee can anchor your whole day. We source beans from small farms in Ethiopia, Colombia, and Guatemala — then roast them in-house to coax out their best.</p>
+      <p>Our kitchen wakes before dawn so warm croissants and brioche greet you the moment we open. Everything here is made by hand, by people who genuinely care.</p>
+      <div class="about-stats">
+        <div>
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Origin Blends</span>
+        </div>
+        <div>
+          <span class="stat-num">6yr</span>
+          <span class="stat-label">Roasting Since</span>
+        </div>
+        <div>
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Good Mornings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <div class="menu-header reveal">
+      <p class="section-label">What we make</p>
+      <h2 class="section-title">The Menu</h2>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1497636577773-f1231844b336?w=600&q=80" alt="Flat White"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Espresso</p>
+          <h3 class="menu-card-name">Signature Flat White</h3>
+          <p class="menu-card-desc">Double ristretto with velvety micro-foam. Our best seller, for good reason.</p>
+          <span class="menu-card-price">₹180</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80" alt="Pour Over"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Filter</p>
+          <h3 class="menu-card-name">Ethiopian Pour Over</h3>
+          <p class="menu-card-desc">Bright floral notes with a honey-sweet finish. Brewed to order, worth the wait.</p>
+          <span class="menu-card-price">₹220</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Croissant"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Baked Fresh</p>
+          <h3 class="menu-card-name">Butter Croissant</h3>
+          <p class="menu-card-desc">Laminated with French butter, baked until deeply golden and impossibly flaky.</p>
+          <span class="menu-card-price">₹120</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Cold Brew"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Cold</p>
+          <h3 class="menu-card-name">Cold Brew Tonic</h3>
+          <p class="menu-card-desc">18-hour cold brew over tonic, a splash of yuzu. Refreshingly unexpected.</p>
+          <span class="menu-card-price">₹260</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80" alt="Chocolate Cake"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Dessert</p>
+          <h3 class="menu-card-name">Dark Chocolate Tart</h3>
+          <p class="menu-card-desc">70% Valrhona ganache in a salted-almond shell. Rich, deep, unforgettable.</p>
+          <span class="menu-card-price">₹190</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?w=600&q=80" alt="Matcha Latte"/>
+        <div class="menu-card-body">
+          <p class="menu-card-tag">Non-Coffee</p>
+          <h3 class="menu-card-name">Ceremonial Matcha</h3>
+          <p class="menu-card-desc">Grade-A Japanese matcha whisked with oat milk. Earthy, creamy, calming.</p>
+          <span class="menu-card-price">₹200</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">A café is not just a place to drink coffee — it is a place to slow time, meet yourself, and find the day worth living.</p>
+    <p class="quote-author">— The Brûlée Philosophy</p>
+  </section>
+
+  <!-- HOURS & LOCATION -->
+  <section id="hours" class="hours-section">
+    <div class="reveal">
+      <p class="section-label">Come Visit</p>
+      <h2 class="hours-title">Hours &<br>Location</h2>
+      <div>
+        <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">7:00 AM – 8:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">8:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span class="day">Public Holidays</span><span class="time">9:00 AM – 5:00 PM</span></div>
+      </div>
+      <p style="margin-top:1.5rem; color:var(--muted); font-size:0.85rem; line-height:1.7;">
+        📍 12, Lakshmipuram, Mysuru, Karnataka 570004<br>
+        📞 +91 98765 43210 &nbsp;·&nbsp; ✉ hello@brulee.cafe
+      </p>
+    </div>
+    <div class="map-placeholder reveal">
+      <span class="icon">☕</span>
+      <span>Find us in Mysuru</span>
+      <span class="map-addr">12, Lakshmipuram, Mysuru</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Brû<span>lée</span></div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Menu PDF</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+    <p style="color:var(--muted);">© 2026 Brûlée Café · All rights reserved</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+
+</body>
+</html>
